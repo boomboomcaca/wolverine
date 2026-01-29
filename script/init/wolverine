@@ -1,0 +1,98 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          wolverine
+# Required-Start:    
+# Required-Stop:     
+# Default-Start:     3 5
+# Default-Stop:      
+# Short-Description: Wolverine radio monitoring and direction finding daemon
+### END INIT INFO
+
+DAEMON="/usr/share/wolverine/wolverine"
+DAEMON_NAME="wolverine"
+DAEMON_WORKING_DIR="/usr/share/wolverine"
+# LOG_FILE="/usr/share/wolverine/wolverine.log"
+
+is_running() {
+    # start-stop-daemon --test --quiet --exec $DAEMON
+    if pgrep -f $DAEMON > /dev/null; then
+        return 0
+    else
+        return 1
+    fi
+}
+
+start() {
+    if is_running; then
+        echo "$DAEMON_NAME is running"
+        return
+    else
+        echo "Starting $DAEMON_NAME..."
+        # touch $LOG_FILE
+        # chmod 666 $LOG_FILE
+        # start-stop-daemon --start --background --exec $DAEMON > $LOG_FILE 2>&1
+        cd $DAEMON_WORKING_DIR
+        screen -dmS wolverine $DAEMON
+    fi
+
+    sleep 2
+    
+    if is_running; then
+        echo "$DAEMON_NAME is running"
+    else
+        echo "$DAEMON_NAME failed to start"
+    fi
+}
+
+stop() {
+    if is_running; then
+        echo "Stopping $DAEMON_NAME..."
+        start-stop-daemon --stop --exec $DAEMON
+    else
+        echo "$DAEMON_NAME is stopped"
+        return
+    fi
+
+    sleep 2
+
+    if is_running; then
+        echo "$DAEMON_NAME failed to stop"
+    else
+        echo "$DAEMON_NAME is stopped"
+    fi
+}
+
+restart() {
+    stop
+    sleep 2 
+    start
+}
+
+status() {
+    if is_running; then
+        echo "$DAEMON_NAME is running"
+    else
+        echo "$DAEMON_NAME is stopped"
+    fi
+}
+
+case "$1" in
+    start)
+        start
+        ;;
+    stop)
+        stop
+        ;;
+    restart)
+        restart
+        ;;
+    status)
+        status
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart|status}"
+        exit 1
+        ;;
+esac
+
+exit 0

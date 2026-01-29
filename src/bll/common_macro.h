@@ -1,0 +1,192 @@
+/**
+ * @file common_macro.h
+ * @author Chen Peng
+ * @brief Macro definitions used for general purpose.
+ * @version 0.1
+ * @date 2023-04-27
+ *
+ * @copyright Copyright (c) 2023 FFuture.
+ *
+ */
+#ifndef BLL_COMMON_MACRO_H__
+#define BLL_COMMON_MACRO_H__
+
+#include <iostream>
+
+namespace bll {
+
+#ifdef __linux__
+#ifdef Z501BX
+#undef Z501BX
+#endif
+#ifdef Z502AX
+#undef Z502AX
+#endif
+#ifdef __arm__
+#if defined(Z702BX) && defined(Z702DX)
+// #undef Z702DX
+#undef Z702BX
+#endif
+#if !defined(Z702BX) && !defined(Z702DX)
+// #define Z702BX
+#define Z702DX
+#endif
+#endif
+#else
+#ifdef Z702BX
+#undef Z702BX
+#endif
+#ifdef Z702DX
+#undef Z702DX
+#endif
+#if defined(Z501BX) && defined(Z502AX)
+    // #undef Z502AX
+#undef Z501BX
+#endif
+#if !defined(Z501BX) && !defined(Z502AX)
+    // #define Z501BX
+#define Z502AX
+#endif
+#endif
+
+#ifdef _WIN32
+// ANSI escape codes for text colors
+#define RESET ""
+#define RED ""
+#define GREEN ""
+#define YELLOW ""
+#else
+    // ANSI escape codes for text colors
+#define RESET "\033[0m"
+#define RED "\033[31m"
+#define GREEN "\033[32m"
+#define YELLOW "\033[33m"
+#endif
+
+#ifndef GIT_COMMIT_ID
+#define GIT_COMMIT_ID "undefined"
+#endif
+
+#define ACC_READ_TIMEOUT 100
+
+// #define SDR_SAMPLING_TIMEOUT 50000
+#define SDR_SAMPLING_TIMEOUT 5000
+
+#define MAX_BANDWIDTH_COUNT 32
+
+#define MAX_STREAMED_DATA_SIZE 65535
+
+#define MAX_SDR_SAMPLING_SIZE 262144
+
+#define OVERFLOWED_AMPLITUDE 90
+#define AGC_BOUNDARY_AMPLITUDE 70
+
+////////////////////////////////////
+// DDC related macro definitions  //
+////////////////////////////////////
+#define Z702BX_DDC_START_INDEX 2
+#define Z702BX_MAX_DDC_COUNT 1
+#define Z702BX_MAX_DDC_THREAD_COUNT 1
+
+#define Z702DX_DDC_START_INDEX 1
+#define Z702DX_MAX_DDC_COUNT 4
+#define Z702DX_MAX_DDC_THREAD_COUNT 4
+
+#define Z501BX_DDC_START_INDEX 1
+#define Z501BX_MAX_DDC_COUNT 8
+#define Z501BX_MAX_DDC_THREAD_COUNT 8
+
+#define Z502AX_DDC_START_INDEX 1
+#define Z502AX_MAX_DDC_COUNT 8
+#define Z502AX_MAX_DDC_THREAD_COUNT 8
+
+#ifdef Z702BX
+#define DDC_START_INDEX Z702BX_DDC_START_INDEX
+#define MAX_DDC_COUNT Z702BX_MAX_DDC_COUNT
+#define MAX_DDC_THREAD_COUNT Z702BX_MAX_DDC_THREAD_COUNT
+#elif defined(Z702DX)
+#define DDC_START_INDEX Z702DX_DDC_START_INDEX
+#define MAX_DDC_COUNT Z702DX_MAX_DDC_COUNT
+#define MAX_DDC_THREAD_COUNT Z702DX_MAX_DDC_THREAD_COUNT
+#elif defined(Z501BX)
+#define DDC_START_INDEX Z501BX_DDC_START_INDEX
+#define MAX_DDC_COUNT Z501BX_MAX_DDC_COUNT
+#define MAX_DDC_THREAD_COUNT Z501BX_MAX_DDC_THREAD_COUNT
+#elif defined(Z502AX)
+#define DDC_START_INDEX Z502AX_DDC_START_INDEX
+#define MAX_DDC_COUNT Z502AX_MAX_DDC_COUNT
+#define MAX_DDC_THREAD_COUNT Z502AX_MAX_DDC_THREAD_COUNT
+#else
+#define DDC_START_INDEX 1
+#define MAX_DDC_COUNT 8
+#define MAX_DDC_THREAD_COUNT 8
+#endif
+
+#define Z702BX_IQ_FFT_SWITCH_LEVEL_CALIB 80
+#define Z702BX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB -40
+
+#define Z702DX_IQ_FFT_SWITCH_LEVEL_CALIB 80
+#define Z702DX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB 0
+
+#define Z501BX_IQ_FFT_SWITCH_LEVEL_CALIB 0
+#define Z501BX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB 0
+
+#define Z502AX_IQ_FFT_SWITCH_LEVEL_CALIB 0
+#define Z502AX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB 0
+
+#ifdef Z702BX
+#define IQ_FFT_SWITCH_LEVEL_CALIB Z702BX_IQ_FFT_SWITCH_LEVEL_CALIB
+#define DFIND_IQ_FFT_SWITCH_LEVEL_CALIB Z702BX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB
+#elif defined(Z702DX)
+#define IQ_FFT_SWITCH_LEVEL_CALIB Z702DX_IQ_FFT_SWITCH_LEVEL_CALIB
+#define DFIND_IQ_FFT_SWITCH_LEVEL_CALIB Z702DX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB
+#elif defined(Z501BX)
+#define IQ_FFT_SWITCH_LEVEL_CALIB Z501BX_IQ_FFT_SWITCH_LEVEL_CALIB
+#define DFIND_IQ_FFT_SWITCH_LEVEL_CALIB Z501BX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB
+#elif defined(Z502AX)
+#define IQ_FFT_SWITCH_LEVEL_CALIB Z502AX_IQ_FFT_SWITCH_LEVEL_CALIB
+#define DFIND_IQ_FFT_SWITCH_LEVEL_CALIB Z502AX_DFIND_IQ_FFT_SWITCH_LEVEL_CALIB
+#else
+#define IQ_FFT_SWITCH_LEVEL_CALIB 0
+#define DFIND_IQ_FFT_SWITCH_LEVEL_CALIB 0
+#endif
+
+#define MAX_MSCAN_COUNT 1000
+#define MAX_MPSCAN_COUNT 10
+
+#define AUTO_PSCAN_SAMPLING_COUNT 1024
+
+#define MIN_SAMPLING_COUNT 64
+#define MAX_SAMPLING_COUNT 16384
+#define MAX_SAMPLING_CHANNEL_COUNT 9
+
+#define MAX_IQ_SIZE 16384
+#define MAX_TDOA_SIZE 32768
+#define MAX_SCAN_SIZE 32768
+
+#define MIN_DFIND_SAMPLING_COUNT 64
+#define MAX_DFIND_SAMPLING_COUNT 8192
+
+#define FIXED_SAMPLING_COUNT_FOR_SPECTRUM 2048
+#define FIXED_SAMPING_COUNT_FOR_AUDIO 4096
+#define FIXED_SAMPING_COUNT_FOR_ITU 4096
+#define FIXED_SAMPING_COUNT_FOR_TDOA 4096
+#define FIXED_IFPAN_COUNT 2048
+
+#define FIXED_FIR_COUNT 51
+
+#define MIN_BASEBAND_SAMPINGRATE_FOR_AUDIO 8000
+#define MAX_BASEBAND_SAMPINGRATE_FOR_AUDIO 640000
+#define MAX_AUDIO_SAMPLING_COUNT 65535
+#define MAX_DEMODULATION_BANDWIDTH 500000
+
+#define MAX_CCI_ANGLE_COUNT 360
+#define MAX_CCI_CHARACTER_COUNT_PER_ANGLE 36
+
+#define TRACE_FUNCTION_CALL(funcname)                           \
+    std::cout << "Calling function " << #funcname << std::endl; \
+    funcname;                                                   \
+    std::cout << "Exiting function " << #funcname << std::endl
+}
+
+#endif

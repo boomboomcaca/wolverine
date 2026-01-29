@@ -1,0 +1,222 @@
+{
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "ipAddress",
+            "type": "promptString",
+            "description": "Enter the ip address where the gdbserver resides",
+            "default": "192.168.0.135"
+        },
+        {
+            "id": "port",
+            "type": "promptString",
+            "description": "Enter the port of gdb server",
+            "default": "9225"
+        },
+        {
+            "id": "password",
+            "type": "promptString",
+            "password": true,
+            "description": "Enter the ssh password to connect to the remote host",
+            "default": "1"
+        }
+    ],
+    "configurations": [
+        {
+            "name": "linux: gnu/gcc-x86_64",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug-gcc-linux_x86_64/src/wolverine",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}/build/debug-gcc-linux_x86_64/src/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "linux: Build linux_x86_64 executable with gcc",
+            "presentation": {
+                "hidden": false,
+                "group": "linux",
+                "order": 1
+            }
+        },
+        {
+            "name": "win: msvc-x86_64",
+            "type": "cppvsdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug-msvc-win_x86_64/src/Debug/wolverine",
+            "args": [
+                // "-m",
+                // "lxc702bx",
+                // "-n",
+                // "2",
+                // "-p",
+                // "5025",
+                // "-s",
+                // "50",
+                // "-t"
+            ],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}/build/debug-msvc-win_x86_64/src/Debug/",
+            "environment": [],
+            "console": "integratedTerminal",
+            "preLaunchTask": "win: Build win_x86_64 executable with msvc",
+            "presentation": {
+                "hidden": false,
+                "group": "windows",
+                "order": 1
+            }
+        },
+        {
+            "name": "win: gnu/gcc(mingw-w64)-x86_64",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug-mingw64-win_x86_64/src/wolverine",
+            "args": [],
+            "stopAtEntry": true,
+            "cwd": "${workspaceFolder}/build/debug-mingw64-win_x86_64/src/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:MINGW}/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "win: Build win_x86_64 executable with mingw-w64",
+            "presentation": {
+                "hidden": false,
+                "group": "windows",
+                "order": 2
+            }
+        },
+        {
+            "name": "win: gnu/gcc-arm cross-compiling remote debug (gdb+gdbserver)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug-arm_toolchain-linux_arm/src/wolverine",
+            "args": [],
+            "cwd": "${workspaceFolder}/build/debug-arm_toolchain-linux_arm/src/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:ARM-GNU-TOOLCHAIN}/arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-gdb.exe",
+            "miDebuggerServerAddress": "${input:ipAddress}:${input:port}",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "win/linux: Debug arm executable on the remote host",
+            "presentation": {
+                "hidden": false,
+                "group": "cross-compilation",
+                "order": 1
+            }
+        },
+        {
+            "name": "win: gnu/gcc-arm cross-compiling remote debug (pipeTransport+gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "/home/root",
+            "program": "/home/root/wolverine",
+            "args": [],
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "sourceFileMap": {
+                "D:\\Code\\Aleph\\wolverine\\": "${workspaceFolder}",
+                "D:\\Code\\Aleph\\wolverine\\build\\debug-arm_toolchain-linux_arm\\": "${workspaceFolder}\\build\\debug-arm_toolchain-linux_arm"
+            },
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "pipeTransport": {
+                "pipeProgram": "plink.exe",
+                "pipeArgs": [
+                    "-ssh",
+                    "-l",
+                    "root",
+                    "-pw",
+                    "${input:password}",
+                    "${input:ipAddress}"
+                ],
+                "debuggerPath": "/usr/bin/gdb"
+            },
+            "preLaunchTask": "win/linux: Debug arm executable on the remote host",
+            "presentation": {
+                "hidden": false,
+                "group": "cross-compilation",
+                "order": 2
+            }
+        },
+        {
+            "name": "win: gnu/gcc-aarch64 cross-compiling remote debug (gdb+gdbserver)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/debug-arm_toolchain-linux_aarch64/src/wolverine",
+            "args": [],
+            "cwd": "${workspaceFolder}/build/debug-arm_toolchain-linux_aarch64/src/",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "${env:ARM-GNU-TOOLCHAIN}/aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gdb.exe",
+            "miDebuggerServerAddress": "${input:ipAddress}:${input:port}",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set Disassembly Flavor to Intel",
+                    "text": "-gdb-set disassembly-flavor intel",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "win/linux: Debug aarch64 executable on the remote host",
+            "presentation": {
+                "hidden": false,
+                "group": "cross-compilation",
+                "order": 3
+            }
+        }
+    ]
+}

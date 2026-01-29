@@ -1,0 +1,62 @@
+{
+    "control_port": 9527,
+    // radio frequency model
+    "radio_frequency_model": "TSRL608A1",
+    // radio frequency input channel count for direction finding in general.
+    "channel_count": 1,
+    // true -  theoretical, false - experimental if suppported
+    "theoretical_direction_finding": true,
+    // array of accessories, like GPS, Compass, Hybrid
+    "accessories": [
+        {
+            // 0 - None,  1 - GPS, 2 - Compass, 3 - Power, 4- HybridGPSCompass
+            "type": 1,
+            // 0 - None, 1 - LAN, 2 - Serial
+            "connection_type": 2,
+            // LAN - <ip address>:<port>, Serial - <port name>:<baud rate>
+            "parameter": "/dev/ttyS01:9600"
+        }
+    ],
+    // time when RF get stable after parameter setting takes effect, unit: microsecond (us)
+    "stablization_period": 1000,
+    "frequency_offset_ratio": 0,
+    // the percentage of data ahead to be invalid from the direction finding sampling data array;
+    "invalid_data_percent": 10,
+    /*
+     the deviation (offset) of level correction value relative to the value where the bandwidth is set to 120kHz which means the value of 14th element is always 0;
+     bandwidth sequence: 
+     0 - 40MHz, 1 - 20MHz, 2 - 10MHz, 3 - 5MHz, 4 - 2.5MHz, 5 - 2MHz, 6 - 1.25MHz, 7 - 1MHz, 
+     8 - 800kHz, 9 - 500kHz, 10 - 300kHz, 11 - 250kHz, 12 - 200kHz, 13 - 150kHz, 14 - 120kHz, 15 - 100kHz,
+     16 - 50kHz, 17 - 30kHz, 18 - 20kHz, 19 - 15kHz, 20 - 10kHz, 21 - 5kHz, 22 - 4kHz, 23 - 3.2kHz, 24 - 2.5kHz, 25 - 1kHz
+     */
+    "level_corrections": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+    ],
+    // antenna information configuration file
+    "antenna_info_file": "antenna.json"
+}

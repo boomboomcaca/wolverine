@@ -1,0 +1,189 @@
+{
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "ipAddress",
+            "type": "promptString",
+            "description": "Enter the ip address of the remote host",
+            "default": "192.168.0.135"
+        },
+        {
+            "id": "port",
+            "type": "promptString",
+            "description": "Enter the port of gdb server",
+            "default": "9225"
+        },
+        {
+            "id": "third-party-repo",
+            "type": "pickString",
+            "default": "OFF",
+            "options": [
+                "ON",
+                "OFF"
+            ],
+            "description": "Choose whether to pull third-party repos when debugging"
+        },
+        {
+            "id": "selected-sdr-strategy-for-win_x86",
+            "type": "pickString",
+            "default": "Z501BX",
+            "options": [
+                "Z501BX",
+                "Z502AX"
+            ],
+            "description": "Choose the SDR strategy for win_x86 to use"
+        },
+        {
+            "id": "selected-sdr-strategy-for-linux_x86",
+            "type": "pickString",
+            "default": "",
+            "options": [],
+            "description": "Choose the SDR strategy for linux_x86 to use"
+        },
+        {
+            "id": "selected-sdr-strategy-for-linux_arm",
+            "type": "pickString",
+            "default": "Z702BX",
+            "options": [
+                "Z702BX",
+                "Z702DX",
+            ],
+            "description": "Choose the SDR strategy for linux_arm to use"
+        }
+    ],
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "win: Build win_x86_64 executable with msvc",
+            "command": "cmake -G 'Visual Studio 17 2022' -S . -B build/debug-msvc-win_x86_64 -DSDR_STRATEGY=${input:selected-sdr-strategy-for-win_x86} -DPULL_GIT_REPO=${input:third-party-repo} && cmake --build build/debug-msvc-win_x86_64 --config Debug",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "win: Build win_x86_64 executable with mingw-w64",
+            "command": "cmake -G 'MinGW Makefiles' -S . -B build/debug-mingw64-win_x86_64 -DSDR_STRATEGY=${input:selected-sdr-strategy-for-win_x86} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-mingw64-win_x86_64",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "linux: Build linux_x86_64 executable with gcc",
+            "command": "cmake -G 'Unix Makefiles' -S . -B build/debug-gcc-linux_x86_64 -DSDR_STRATEGY=${input:selected-sdr-strategy-for-linux_x86} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_C_FLAGS=\"${CMAKE_C_FLAGS} -m64\" -DCMAKE_CXX_FLAGS=\"${CMAKE_CXX_FLAGS} -m64\" -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-gcc-linux_x86_64",
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Build linux_aarch64 executable with arm-gnu-toolchain",
+            "windows": {
+                "command": "cmake --toolchain toolchain/win_x86_64-linux_aarch64.cmake -S . -B build/debug-arm_toolchain-linux_aarch64 -DSDR_STRATEGY=${input:selected-sdr-strategy-for-linux_arm} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-arm_toolchain-linux_aarch64",
+            },
+            "linux": {
+                "command": "cmake --toolchain toolchain/linux_x86_64-linux_aarch64.cmake -S . -B build/debug-arm_toolchain-linux_aarch64 -DSDR_STRATEGY=${input:selected-sdr-strategy-for-linux_arm} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-arm_toolchain-linux_aarch64",
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Build linux_arm executable with arm-gnu-toolchain",
+            "windows": {
+                "command": "cmake --toolchain toolchain/win_x86_64-linux_arm.cmake -S . -B build/debug-arm_toolchain-linux_arm -DSDR_STRATEGY=${input:selected-sdr-strategy-for-linux_arm} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-arm_toolchain-linux_arm",
+            },
+            "linux": {
+                "command": "cmake --toolchain toolchain/linux_x86_64-linux_arm.cmake -S . -B build/debug-arm_toolchain-linux_arm -DSDR_STRATEGY=${input:selected-sdr-strategy-for-linux_arm} -DPULL_GIT_REPO=${input:third-party-repo} -DCMAKE_BUILD_TYPE=Debug && cmake --build build/debug-arm_toolchain-linux_arm",
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            }
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Copy aarch64 executable to remote host",
+            "options": {
+                "cwd": "${workspaceFolder}/build/debug-arm_toolchain-linux_aarch64/src"
+            },
+            "command": "scp -o StrictHostKeyChecking=no wolverine root@${input:ipAddress}:~/",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Copy arm executable to remote host",
+            "options": {
+                "cwd": "${workspaceFolder}/build/debug-arm_toolchain-linux_arm/src"
+            },
+            "command": "scp -o StrictHostKeyChecking=no wolverine root@${input:ipAddress}:~/",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Start gdb server on remote host",
+            "command": "ssh -o StrictHostKeyChecking=no root@${input:ipAddress} 'cd ~ && gdbserver :${input:port} wolverine &'",
+            // "presentation": {
+            //     "echo": true,
+            //     "reveal": "always",
+            //     "focus": false,
+            //     "panel": "dedicated",
+            //     "showReuseMessage": true,
+            //     "clear": false
+            // },
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Stop gdb server on remote host",
+            "command": "ssh -o StrictHostKeyChecking=no root@${input:ipAddress} 'killall gdbserver'",
+            // "presentation": {
+            //     "echo": true,
+            //     "reveal": "always",
+            //     "focus": false,
+            //     "panel": "dedicated",
+            //     "showReuseMessage": true,
+            //     "clear": false
+            // },
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Debug aarch64 executable on the remote host",
+            "dependsOn": [
+                "win/linux: Build linux_aarch64 executable with arm-gnu-toolchain",
+                "win/linux: Copy aarch64 executable to remote host",
+                // "win/linux: Start gdb server on remote host"
+            ],
+            "dependsOrder": "sequence"
+        },
+        {
+            "type": "shell",
+            "label": "win/linux: Debug arm executable on the remote host",
+            "dependsOn": [
+                "win/linux: Build linux_arm executable with arm-gnu-toolchain",
+                "win/linux: Copy arm executable to remote host",
+                // "win/linux: Start gdb server on remote host"
+            ],
+            "dependsOrder": "sequence"
+        }
+    ]
+}

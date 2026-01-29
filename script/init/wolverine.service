@@ -1,0 +1,14 @@
+[Unit]
+Description=Wolverine radio monitoring and direction finding daemon
+After=network.target
+
+[Service]
+ExecStart=/usr/share/wolverine/wolverine
+WorkingDirectory=/usr/share/wolverine
+StandardOutput=file:/usr/share/wolverine/wolverine.log
+StandardError=file:/usr/share/wolverine/wolverine.err
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

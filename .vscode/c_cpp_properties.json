@@ -1,0 +1,94 @@
+{
+    "configurations": [
+        {
+            "name": "win-x86_64",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/pkg/include",
+                "${workspaceFolder}/src/lib/**"
+            ],
+            "defines": [],
+            "windowsSdkVersion": "10.0.22000.0",
+            "compilerPath": "C:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.36.32532/bin/Hostx64/x64/cl.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "windows-msvc-x64",
+            "configurationProvider": "ms-vscode.cpptools"
+        },
+        {
+            "name": "linux-x86_64-mingw64",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/pkg/include",
+                "${workspaceFolder}/src/lib/**"
+            ],
+            "defines": [],
+            "windowsSdkVersion": "10.0.22000.0",
+            "compilerPath": "C:/msys64/mingw64/bin/g++.exe",
+            "cStandard": "c17",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "linux-gcc-x64"
+        },
+        {
+            "name": "linux-x86_64",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/pkg/include",
+                "${workspaceFolder}/src/lib/**"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/g++",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-gcc-x64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}"
+                ],
+                "limitSymbolsToIncludedHeaders": true,
+                "databaseFilename": ""
+            }
+        },
+        {
+            "name": "linux-arm",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/pkg/include",
+                "${workspaceFolder}/src/lib/**"
+            ],
+            "defines": [],
+            "compilerPath": "D:/DevTools/arm-gnu-toolchain/arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-g++.exe",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-gcc-arm",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}"
+                ],
+                "limitSymbolsToIncludedHeaders": true,
+                "databaseFilename": ""
+            }
+        },
+        {
+            "name": "linux-aarch64",
+            "includePath": [
+                "${workspaceFolder}/src",
+                "${workspaceFolder}/src/pkg/include",
+                "${workspaceFolder}/src/lib/**"
+            ],
+            "defines": [],
+            "compilerPath": "D:/DevTools/arm-gnu-toolchain/aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-g++.exe",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-gcc-arm64",
+            "browse": {
+                "path": [
+                    "${workspaceFolder}"
+                ],
+                "limitSymbolsToIncludedHeaders": true,
+                "databaseFilename": ""
+            }
+        }
+    ],
+    "version": 4
+}
